@@ -8,7 +8,7 @@ again. Restart protection is a deliberate skipped occurrence, not a delayed
 publication after startup.
 
 This task belongs to [EPIC-001](epics/EPIC-001.md) and depends on
-[TASK-023](TASK-023.md) and [TASK-024](TASK-024.md).
+[TASK-023](./closed/TASK-023.md) and [TASK-024](TASK-024.md).
 
 ## Require
 

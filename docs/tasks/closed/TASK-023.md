@@ -6,7 +6,7 @@ Automatic AI Reports needs an editable table of recurring report definitions.
 Google Sheets will be the initial backend, while the service must remain
 independent of that storage technology.
 
-This task belongs to [EPIC-001](epics/EPIC-001.md).
+This task belongs to [EPIC-001](../epics/EPIC-001.md).
 
 ## Require
 

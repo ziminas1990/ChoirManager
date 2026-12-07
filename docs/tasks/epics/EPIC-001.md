@@ -14,7 +14,7 @@ approval flow used for administrator-requested attendance reports.
 
 ## Steps
 
-1. [Store report definitions through Google Sheets](../TASK-023.md). Establish
+1. [Store report definitions through Google Sheets](../closed/TASK-023.md). Establish
    the six-field report contract and validation so the service can consume
    definitions independently of the storage backend.
 2. [Generate and publish reports with chat history](../TASK-024.md). Use those

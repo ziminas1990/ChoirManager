@@ -7,7 +7,7 @@ the configured prompt and recent conversation context, then publishes the
 result to the configured chat.
 
 This task belongs to [EPIC-001](epics/EPIC-001.md) and depends on the report
-contracts in [TASK-023](TASK-023.md).
+contracts in [TASK-023](./closed/TASK-023.md).
 
 ## Require
 

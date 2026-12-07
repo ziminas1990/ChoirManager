@@ -18,6 +18,10 @@ import {
     AdministrationServiceConfigJson,
 } from "@src/adapters/administration_service/factory.js";
 import {
+    AutomaticReportsServiceConfig,
+    AutomaticReportsServiceConfigJson,
+} from "@src/adapters/automatic_reports_service/factory.js";
+import {
     DepositServiceConfig,
     DepositServiceConfigJson,
 } from "@src/adapters/deposit_service/factory.js";
@@ -254,6 +258,7 @@ export class MessagesProviderConfig {
 
 export type BotConfigJson = {
     analytic_service?: AnalyticServiceConfigJson;
+    automatic_reports?: AutomaticReportsServiceConfigJson | null;
     google_cloud_key_file: string;
     openai_api_key_file?: string;
     tg_adapter: TgAdapterConfigJson;
@@ -277,6 +282,7 @@ export type BotConfigJson = {
 
 export class BotConfig {
     public readonly analytic_service: AnalyticServiceConfig;
+    public readonly automatic_reports?: AutomaticReportsServiceConfig;
     public readonly tg_adapter?: TgAdapterConfig;
     public readonly user_service?: UserServiceConfig;
     public readonly messages_provider?: MessagesProviderConfig;
@@ -294,6 +300,9 @@ export class BotConfig {
     constructor(public readonly json: BotConfigJson) {
         this.analytic_service = new AnalyticServiceConfig(json.analytic_service ?? { type: "local" });
 
+        if (json.automatic_reports != undefined) {
+            this.automatic_reports = new AutomaticReportsServiceConfig(json.automatic_reports);
+        }
         if (json.tg_adapter != undefined) {
             this.tg_adapter = new TgAdapterConfig(json.tg_adapter);
         }
@@ -351,6 +360,13 @@ export class BotConfig {
         status = this.analytic_service.verify();
         if (!status.ok) {
             return status.wrap_error("'analytic_service' misconfiguration");
+        }
+
+        if (this.automatic_reports) {
+            status = this.automatic_reports.verify();
+            if (!status.ok) {
+                return status.wrap_error("'automatic_reports' misconfiguration");
+            }
         }
 
         if (!this.user_service) {

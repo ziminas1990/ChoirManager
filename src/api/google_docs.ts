@@ -17,17 +17,19 @@ export class GoogleSpreadsheet {
 
     private sheet_id_cache = new Map<string, number>();
 
-    public async read(range: string): Promise<Expected<Table>> {
+    public async read(range: string, options: { allow_empty?: boolean } = {})
+    : Promise<Expected<Table>>
+    {
         await GoogleSpreadsheet.api_tokens.wait_tokens(1);
         try {
             const sheet = await GoogleAuth.get_sheets().spreadsheets.values.get({
                 spreadsheetId: this.sheet_id,
                 range: range
             });
-            if (!sheet.data.values) {
+            if (!sheet.data.values && !options.allow_empty) {
                 return Expected.err("can't fetch sheet data");
             }
-            return Expected.ok(sheet.data.values);
+            return Expected.ok(sheet.data.values ?? []);
         } catch (err) {
             return Expected.exception("Got an exception", err);
         }
